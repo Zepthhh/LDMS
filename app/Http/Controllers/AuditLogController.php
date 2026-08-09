@@ -1,0 +1,1 @@
+<?php namespace App\Http\Controllers;use App\Models\AuditLog;class AuditLogController extends Controller{public function index(){abort_unless(auth()->user()->role==='super_admin',403);return view('audit.index',['logs'=>AuditLog::with('user')->latest('created_at')->paginate(25)]);}}

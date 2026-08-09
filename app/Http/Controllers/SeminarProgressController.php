@@ -1,0 +1,3 @@
+<?php namespace App\Http\Controllers;
+use App\Models\Seminar;
+class SeminarProgressController extends Controller{public function index(){$u=auth()->user();abort_unless(in_array($u->role,['hr','super_admin','admin']),403);$q=Seminar::where('status','ongoing')->withCount(['applications as approved_count'=>fn($x)=>$x->whereIn('status',['approved','ongoing','completed']),'applications as completed_count'=>fn($x)=>$x->where('status','completed'),'applications as attendance_count'=>fn($x)=>$x->whereHas('employee.attendances')]);if($u->role==='admin')$q->whereHas('applications.employee',fn($x)=>$x->where('department_id',$u->department_id));return view('progress.index',['seminars'=>$q->get()]);}}
